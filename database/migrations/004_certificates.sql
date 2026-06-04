@@ -1,0 +1,23 @@
+CREATE TABLE IF NOT EXISTS certificates (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    slug VARCHAR(255) NOT NULL,
+    issuer VARCHAR(190) NOT NULL,
+    description TEXT NOT NULL,
+    full_description LONGTEXT DEFAULT NULL,
+    image_url VARCHAR(500) DEFAULT NULL,
+    certificate_url VARCHAR(500) DEFAULT NULL,
+    credential_id VARCHAR(190) DEFAULT NULL,
+    skills JSON DEFAULT NULL,
+    featured TINYINT(1) NOT NULL DEFAULT 0,
+    status ENUM('published', 'draft', 'archived') NOT NULL DEFAULT 'draft',
+    display_order INT UNSIGNED NOT NULL DEFAULT 0,
+    issue_date DATE DEFAULT NULL,
+    expiry_date DATE DEFAULT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    UNIQUE KEY uniq_certificates_slug (slug),
+    KEY idx_certificates_status (status),
+    KEY idx_certificates_featured (featured),
+    KEY idx_certificates_display_order (display_order)
+);

@@ -1,0 +1,31 @@
+Options -Indexes
+DirectoryIndex index.php
+
+RewriteEngine On
+RewriteBase /my-portfolio/
+
+
+
+# ✅ Block sensitive files
+<FilesMatch "^(\.env|\.env\.example|.*\.(sql|log|ini|bak|backup))$">
+    Require all denied
+</FilesMatch>
+
+# ❌ IMPORTANT: Abhi ke liye ye hata do (conflict karta hai)
+# RewriteRule ^frontend/(?!pages/errors/) - [F,L]
+
+# ✅ Block core folders ONLY if they actually exist
+RewriteCond %{REQUEST_FILENAME} -d [OR]
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^(app|bootstrap|config|core|database|logs|storage|backups|docs)(/|$) - [F,L]
+
+# ✅ Custom errors (simple path rakho)
+ErrorDocument 403 /errors/403.php
+ErrorDocument 404 /errors/404.php
+ErrorDocument 500 /errors/500.php
+
+# ✅ Routing (last me hona chahiye)
+RewriteCond %{REQUEST_URI} !^/frontend/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ ./index.php [QSA,L]
